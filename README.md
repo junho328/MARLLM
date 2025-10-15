@@ -1,73 +1,18 @@
-<div align="center">
+# Multi-Agent Reinforcement Learning with LLMs
 
-<img src="./assert/logo.jpg" width="400">
-
-# A Framework for LLM-based Multi-Agent Reinforced Training and Inference
-
-</div>
-
-MARTI is an open-source framework for training LLM-based Multi-Agent Systems (MAS) with Reinforcement Learning (RL). It enables powerful, scalable, and adaptive workflows by combining centralized multi-agent interactions with distributed policy training. MARTI supports both built-in graph-based workflows and popular third-party multi-agent frameworks. We hope that MARTI not only advances reasoning capabilities beyond those of individual large language models or reasoning models, but also fosters collective intelligence as a step toward general artificial intelligence. 
-
-**MARTI is still in a very early experimental stage, we are actively developing more powerful LLM-based multi-agent RL approaches and warmly welcome collaborations in this direction.**
-
-## 🔥 News
-- [2025-08-05] We have introduced new support for Async Tool Use in Agentic RL, and Async Workflow for Multi-Agent RL. This enables more flexible and efficient RL pipelines, supporting both single-agent and multi-agent scenarios. Look at [🔥 Customised Async Step and Workflow](#-customised-async-step-and-workflow).
-- [2025-05-27] We release the codebase of MARTI framework, welcome to have a try on LLM-based multi-agent reinforcement learning. 🤗
-
-## 🔖 Content
-- [A Framework for LLM-based Multi-Agent Reinforced Training and Inference](#a-framework-for-llm-based-multi-agent-reinforced-training-and-inference)
-  - [🔥 News](#-news)
-  - [🔖 Content](#-content)
-  - [🔍 Overview](#-overview)
-  - [📦 Installation](#-installation)
-  - [⚙️ Usage](#️-usage)
-    - [🔁 Multi-Agent Inference](#-multi-agent-inference)
-    - [🏋️ Multi-Agent Training](#️-multi-agent-training)
-    - [🔥 Customised Async Step and Workflow](#-customised-async-step-and-workflow)
-    - [📊 Preliminary Experiments](#-preliminary-experiments)
-      - [Training Details](#training-details)
-      - [Benchmark Results](#benchmark-results)
-      - [Training Dynamics](#training-dynamics)
-        - [Multi-Agents Debate](#multi-agents-debate)
-        - [Mixture-of-Agents](#mixture-of-agents)
-  - [📚 Documentation](#-documentation)
-  - [🚩 Roadmap](#-roadmap)
-  - [👏 Acknowledge](#-acknowledge)
-  - [🤝 Core Contributors](#-core-contributors)
-  - [📬 Contact](#-contact)
-  - [🔬 Citation](#-citation)
-  - [⭐️ Star History](#️-star-history)
-
-
-## 🔍 Overview
-
-Modern LLM applications often rely on complex task-solving strategies. While single-agent LLMs struggle with scalability and context tracking, multi-agent systems (MAS) offer a promising alternative. MARTI fills the gap between inference and training in MAS by introducing reinforcement learning for structured, collaborative agent behavior.
-
-We designed the **MARTI** framework following the principle of centralized multi-agent interaction with distributed policy training, where all agent interactions and reward allocation occur centrally while policy training is distributed across individual agents. As illustrated in Figure 1, MARTI comprises three core modules: Multi-Agent World, Centralized Rewarding, and Single Agent Trainer.
-
-<p align="center">
-  <img src="./assert/framework.jpg" width="800">
-</p>
-<p align="center"><i>Figure 1: Overview of Core Components of MARTI</i></p>
-
-Key Features:
-- Multi-Agent Inference + RL Training in a unified framework
-- Graph-based workflows (debate, chain-of-agents, mixture-of-agents)
-- Support for heterogeneous models within the same agent graph
-- Built-in credit assignment and reward shaping strategies
-- Support for diverse RL algorithms ([PPO](https://arxiv.org/abs/1707.06347), [GRPO](https://arxiv.org/abs/2402.03300), [REINFORCE++](https://arxiv.org/abs/2501.03262v3), [TTRL](https://arxiv.org/abs/2504.16084))
-- Third-party integration with AutoGen and CAMEL (experimental)
-- Advanced performance on reasoning benchmarks (e.g., AIME)
-
-Additionally, building on single-agent RL frameworks like [OpenRLHF](https://github.com/OpenRLHF/OpenRLHF) and [verl](https://github.com/volcengine/verl), MARTI supports the vLLM v1 Engine and a Hybrid Engine to enable fast and efficient training.
+Our code implementation is mostly based on MARTI framework.
 
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/TsinghuaC3I/MARTI.git
-cd MARTI
+uv venv marllm --python 3.9 && source marllm/bin/activate && uv pip install --upgrade pip
 
-pip install -r requirements.txt
+uv pip install torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+uv pip install vllm==0.8.5.post1
+uv pip install setuptools && uv pip install flash_attn==2.7.4.post1 --no-build-isolation
+
+cd MARLLM
+uv pip install -r requirements.txt
 ```
 
 Follow the setup instructions for dependencies, including OpenRLHF, Ray, and vLLM.
