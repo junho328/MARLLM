@@ -8,7 +8,7 @@ logs/
 wandb/
 
 # Data and outputs
-data/
+# data/
 **/outptus/
 outputs/
 
