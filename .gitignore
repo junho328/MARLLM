@@ -1,0 +1,44 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+logs/
+wandb/
+
+# Data and outputs
+data/
+**/outptus/
+outputs/
+
+# Environments
+.env
+.venv
+venv/
+
+# OS files
+.DS_Store
+
+# Build artifacts
+build/
+dist/
+
+# Benchmark artifacts
+qwencoder-eval/base/outptus/
+qwencoder-eval/base/eval_cache/
+qwencoder-eval/base/benchmarks/**/build/
+qwencoder-eval/base/benchmarks/**/data/*.jsonl
+qwencoder-eval/base/benchmarks/**/data/*.tar.*
+qwencoder-eval/base/benchmarks/**/data/*.gz
+qwencoder-eval/base/benchmarks/**/processed_data/
+
+# Training artifacts
+train.log
+
+# Misc
+*.tar
+*.tar.gz
+*.xz
+*.zip
+*.tmp

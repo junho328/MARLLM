@@ -1,0 +1,23 @@
+# including default.yaml
+defaults:
+  - default
+  - _self_
+
+agent_workflow: "chain-of-agents"
+async_workflow: false
+
+workflow_args:
+  num_rounds: 2  # 2-agent chain
+  template_id: 8  # Custom template for code generation
+
+chat_template: null
+agents:
+  - agent_code_planner:
+      role: agent_code_planner
+      chat_template:
+        - "You are a Code Planning Agent. Your role is to analyze the problem and create a detailed plan for solving it.\n\nProblem: {query}\n\nPlease create a comprehensive plan that includes:\n1. **Problem Analysis**: Break down the problem into key components\n2. **Required Libraries**: List the Python libraries needed (numpy, sympy, matplotlib, etc.)\n3. **Function Design**: Define the main functions that need to be implemented\n4. **Algorithm Strategy**: Outline the step-by-step approach to solve the problem\n5. **Data Structures**: Specify what data structures will be used\n6. **Expected Output**: Describe what the final result should look like\n\nFormat your response as:\n## Problem Analysis\n[Your analysis here]\n\n## Required Libraries\n- library1: purpose\n- library2: purpose\n\n## Function Design\n- function1(): description\n- function2(): description\n\n## Algorithm Strategy\n1. Step 1: description\n2. Step 2: description\n3. Step 3: description\n\n## Data Structures\n- structure1: purpose\n- structure2: purpose\n\n## Expected Output\n[Description of expected result]"
+  
+  - agent_code_implementer:
+      role: agent_code_implementer
+      chat_template:
+        - "You are a Code Implementation Agent. You will receive a problem and a detailed plan from the Code Planning Agent.\n\nProblem: {query}\n\nPlan from Code Planning Agent:\n{solution}\n\nPlease implement the solution based on the provided plan:\n1. Follow the algorithm strategy outlined in the plan\n2. Use the specified libraries and functions\n3. Implement all the functions mentioned in the plan\n4. Include clear comments explaining each step\n5. Ensure the code is efficient and follows best practices\n6. Print the final result\n\nFormat your response as:\n```python\n# Import required libraries\nimport numpy as np\nimport sympy as sp\n# ... other imports\n\n# Function implementations based on the plan\ndef function1():\n    # Implementation here\n    pass\n\ndef function2():\n    # Implementation here\n    pass\n\n# Main execution based on the algorithm strategy\n# Step 1: [description]\n# Step 2: [description]\n# Step 3: [description]\n\n# Print final result\nprint(result)\n```"

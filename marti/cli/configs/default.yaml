@@ -113,11 +113,11 @@ default_agent:
   gradient_checkpointing_use_reentrant: false
   disable_fast_tokenizer: false
   # LoRA
-  load_in_4bit: false
-  lora_rank: 0
+  load_in_4bit: true
+  lora_rank: 64
   lora_alpha: 16
   target_modules: "all-linear"
-  lora_dropout: 0.0
+  lora_dropout: 0.1
   # PPO
   save_path: "./ckpt"
   num_episodes: 1

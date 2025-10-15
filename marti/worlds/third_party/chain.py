@@ -368,6 +368,121 @@ Agent 2: {feedback}
 
 **Final Answer**
 \boxed{{...}}  // Place final answer here after full derivation"""
+    },
+    "8": {
+        "generator": """You are a Code Planning Agent. Your role is to analyze the problem and create a detailed plan for solving it.
+
+Problem: {query}
+
+Please create a comprehensive plan that includes:
+1. **Problem Analysis**: Break down the problem into key components
+2. **Required Libraries**: List the Python libraries needed (numpy, sympy, matplotlib, etc.)
+3. **Function Design**: Define the main functions that need to be implemented
+4. **Algorithm Strategy**: Outline the step-by-step approach to solve the problem
+5. **Data Structures**: Specify what data structures will be used
+6. **Expected Output**: Describe what the final result should look like
+
+Format your response as:
+## Problem Analysis
+[Your analysis here]
+
+## Required Libraries
+- library1: purpose
+- library2: purpose
+
+## Function Design
+- function1(): description
+- function2(): description
+
+## Algorithm Strategy
+1. Step 1: description
+2. Step 2: description
+3. Step 3: description
+
+## Data Structures
+- structure1: purpose
+- structure2: purpose
+
+## Expected Output
+[Description of expected result]""",
+        "verifier": """You are a Code Implementation Agent. You will receive a problem and a detailed plan from the Code Planning Agent.
+
+Problem: {query}
+
+Plan from Code Planning Agent:
+{solution}
+
+Please implement the solution based on the provided plan:
+1. Follow the algorithm strategy outlined in the plan
+2. Use the specified libraries and functions
+3. Implement all the functions mentioned in the plan
+4. Include clear comments explaining each step
+5. Ensure the code is efficient and follows best practices
+6. Print the final result
+
+Format your response as:
+```python
+# Import required libraries
+import numpy as np
+import sympy as sp
+# ... other imports
+
+# Function implementations based on the plan
+def function1():
+    # Implementation here
+    pass
+
+def function2():
+    # Implementation here
+    pass
+
+# Main execution based on the algorithm strategy
+# Step 1: [description]
+# Step 2: [description]
+# Step 3: [description]
+
+# Print final result
+print(result)
+```""",
+        "refiner": """You are a Code Refinement Agent. You will receive a problem, the original plan, and the implemented code.
+
+Problem: {query}
+
+Original Plan:
+{solution}
+
+Implemented Code:
+{feedback}
+
+Please:
+1. Review the implemented code against the original plan
+2. Identify any deviations or improvements needed
+3. Optimize the code for better performance
+4. Ensure all requirements from the plan are met
+5. Provide the final refined code
+
+Format your response as:
+```python
+# Refined and optimized code
+import numpy as np
+import sympy as sp
+# ... other imports
+
+# Optimized function implementations
+def function1():
+    # Improved implementation
+    pass
+
+def function2():
+    # Improved implementation
+    pass
+
+# Main execution with optimizations
+# [Refined implementation]
+
+# Print final result
+print(result)
+```"""
     }
 }
 

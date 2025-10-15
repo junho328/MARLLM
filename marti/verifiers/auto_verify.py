@@ -5,6 +5,7 @@ from marti.verifiers.deepscaler.math_reward import test_time_train as test_time_
 from marti.verifiers.search_r1.qa_em import compute_score_em
 from marti.verifiers.search_r1.qa_em_format import compute_score_em as compute_score_em_format
 from marti.verifiers.gaia.main import gaia_em_reward_fn, gaia_em_reward_fn_ttt
+from marti.verifiers.code_verify import code_reward_fn, code_reward_fn_format
 # from marti.verifiers.deepcoder.code_reward import rllm_reward_fn_code
 
 def auto_verify(task, batch_size, all_outputs, all_labels):
@@ -22,6 +23,8 @@ def auto_verify(task, batch_size, all_outputs, all_labels):
         "search_r1": compute_score_em,
         "gaia": gaia_em_reward_fn,
         "gaia_ttt": gaia_em_reward_fn_ttt,
+        "code": code_reward_fn,
+        "code_format": code_reward_fn_format,
     }
     assert task in task2verify, f"{task} not in {list(task2verify.keys())}"
     
